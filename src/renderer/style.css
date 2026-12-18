@@ -1,0 +1,45 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+}
+
+#petStage {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#petImage {
+  display: block;
+  cursor: pointer;
+  -webkit-user-drag: none;
+}
+
+#petImage.jump {
+  animation: jump 0.45s ease-out;
+}
+
+.heart {
+  position: absolute;
+  bottom: 50%;
+  color: #ff6fa5;
+  font-size: 28px;
+  font-weight: bold;
+  pointer-events: none;
+  animation: floatUp 1s ease-out forwards;
+}
+
+@keyframes jump {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-28px); }
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-70px); opacity: 0; }
+}

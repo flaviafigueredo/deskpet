@@ -1,0 +1,9 @@
+{
+  "name": "Blob de exemplo",
+  "size": { "width": 96, "height": 96 },
+  "images": {
+    "idle": ["images/idle.svg"],
+    "happy": ["images/idle.svg"]
+  },
+  "imageDescription": "Bichinho redondo cor de rosa com dois olhos e um sorriso"
+}

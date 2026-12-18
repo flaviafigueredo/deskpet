@@ -1,0 +1,11 @@
+{
+  "name": "Bug",
+  "size": { "width": 84, "height": 108 },
+  "images": {
+    "idle": ["images/idle1.svg", "images/idle2.svg"],
+    "walk": ["images/walk1.svg", "images/walk2.svg", "images/walk3.svg", "images/walk4.svg"],
+    "sleep": ["images/sleep1.svg", "images/sleep2.svg"],
+    "happy": ["images/happy1.svg"]
+  },
+  "imageDescription": "Bug, um bichinho roxo e redondo com um olho grande, antena com uma bolinha amarela com exclamação e cinco perninhas"
+}

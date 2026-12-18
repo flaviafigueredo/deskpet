@@ -1,0 +1,27 @@
+{
+  "name": "desk-pet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bichinho virtual de área de trabalho para Windows, feito com Electron",
+  "keywords": [
+    "electron",
+    "desktop-pet",
+    "virtual-pet",
+    "windows"
+  ],
+  "author": "Flávia Figueredo",
+  "repository": "https://github.com/flaviafigueredo/deskpet",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "commonjs",
+  "main": "src/main/main.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}
