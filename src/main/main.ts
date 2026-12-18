@@ -1,38 +1,40 @@
-const { app, BrowserWindow, Menu, Tray, dialog, ipcMain } = require('electron');
-const { loadPet } = require('./petLoader');
-const { createPetWindow } = require('./petWindow');
-const { createTrayIcon } = require('./trayIcon');
+import { app, BrowserWindow, Menu, Tray, dialog, ipcMain, type IpcMainEvent, type IpcMainInvokeEvent } from 'electron';
+import { loadPet } from './petLoader';
+import { createPetWindow } from './petWindow';
+import { createTrayIcon } from './trayIcon';
 
 const activePetType = 'bug';
 
-let tray = null;
+let tray: Tray | null = null;
 
-function createTray() {
+function createTray(): void {
   tray = new Tray(createTrayIcon());
   tray.setToolTip('Desk Pet');
   tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Sair', click: () => app.quit() }]));
 }
 
 // Sem janela e sem ícone na bandeja o app ficaria rodando escondido, então avisa e fecha.
-function quitWithLoadError(error) {
-  dialog.showErrorBox('Desk Pet', `Não foi possível carregar o bichinho "${activePetType}".\n\n${error.message}`);
+function quitWithLoadError(error: unknown): void {
+  const message = error instanceof Error ? error.message : String(error);
+  dialog.showErrorBox('Desk Pet', `Não foi possível carregar o bichinho "${activePetType}".\n\n${message}`);
   app.quit();
 }
 
-function registerPetHandlers(pet, petWindow) {
-  const isFromPetWindow = (event) => BrowserWindow.fromWebContents(event.sender) === petWindow;
+function registerPetHandlers(pet: PetConfig, petWindow: BrowserWindow): void {
+  const isFromPetWindow = (event: IpcMainEvent | IpcMainInvokeEvent): boolean =>
+    BrowserWindow.fromWebContents(event.sender) === petWindow;
 
   ipcMain.handle('pet:getConfig', (event) => (isFromPetWindow(event) ? pet : null));
 
   // O renderer avisa quando o mouse entra ou sai do bichinho: só nele a janela captura cliques.
-  ipcMain.on('pet:setClickable', (event, isClickable) => {
+  ipcMain.on('pet:setClickable', (event, isClickable: boolean) => {
     if (!isFromPetWindow(event)) return;
     petWindow.setIgnoreMouseEvents(!isClickable, { forward: true });
   });
 }
 
-function startApp() {
-  let pet;
+function startApp(): void {
+  let pet: PetConfig;
   try {
     pet = loadPet(activePetType);
   } catch (error) {

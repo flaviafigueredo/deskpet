@@ -1,10 +1,10 @@
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-const { drawTrayIconBitmap } = require('../src/main/trayIconBitmap');
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { drawTrayIconBitmap } from '../src/main/trayIconBitmap';
 
 const iconSize = 32;
 
-function readPixel(pixels, x, y) {
+function readPixel(pixels: Buffer, x: number, y: number): number[] {
   const offset = (y * iconSize + x) * 4;
   return [...pixels.subarray(offset, offset + 4)];
 }

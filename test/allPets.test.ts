@@ -1,7 +1,7 @@
-const { describe, it } = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('fs');
-const { loadPet, defaultPetsFolder } = require('../src/main/petLoader');
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { loadPet, defaultPetsFolder } from '../src/main/petLoader';
 
 const petTypes = fs
   .readdirSync(defaultPetsFolder, { withFileTypes: true })

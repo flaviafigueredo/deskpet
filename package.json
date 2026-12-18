@@ -2,7 +2,7 @@
   "name": "desk-pet",
   "version": "1.0.0",
   "private": true,
-  "description": "Bichinho virtual de área de trabalho para Windows, feito com Electron",
+  "description": "Bichinho virtual de área de trabalho para Windows, feito com Electron e TypeScript",
   "keywords": [
     "electron",
     "desktop-pet",
@@ -13,15 +13,19 @@
   "repository": "https://github.com/flaviafigueredo/deskpet",
   "license": "PolyForm-Noncommercial-1.0.0",
   "type": "commonjs",
-  "main": "src/main/main.js",
+  "main": "out/src/main/main.js",
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
-    "start": "electron .",
-    "test": "node --test"
+    "clean": "node -e \"require('node:fs').rmSync('out', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p src/main && tsc -p src/preload && tsc -p src/renderer && tsc -p test",
+    "start": "npm run build && electron .",
+    "test": "npm run build && node --test \"out/test/**/*.test.js\""
   },
   "devDependencies": {
-    "electron": "^45.8.2"
+    "@types/node": "^22.20.8",
+    "electron": "^45.8.2",
+    "typescript": "^7.1.2"
   }
 }
