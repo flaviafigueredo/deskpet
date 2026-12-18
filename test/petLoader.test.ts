@@ -1,20 +1,20 @@
-const { describe, it, before, after } = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
-const { loadPet } = require('../src/main/petLoader');
+import { describe, it, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { loadPet } from '../src/main/petLoader';
 
-const validConfig = {
+const validConfig: PetConfig = {
   name: 'Teste',
   size: { width: 40, height: 50 },
   images: { idle: ['images/idle.svg'], happy: ['images/happy.svg'] },
   imageDescription: 'Bichinho de teste'
 };
 
-let petsFolder;
+let petsFolder: string;
 
-function writePet(petType, configText, imageNames = ['idle.svg', 'happy.svg']) {
+function writePet(petType: string, configText: string, imageNames: string[] = ['idle.svg', 'happy.svg']): void {
   const imagesFolder = path.join(petsFolder, petType, 'images');
   fs.mkdirSync(imagesFolder, { recursive: true });
   fs.writeFileSync(path.join(petsFolder, petType, 'pet.json'), configText);
@@ -23,7 +23,8 @@ function writePet(petType, configText, imageNames = ['idle.svg', 'happy.svg']) {
   }
 }
 
-function writePetConfig(petType, config) {
+// Recebe unknown porque alguns testes gravam de propósito um pet.json incompleto.
+function writePetConfig(petType: string, config: unknown): void {
   writePet(petType, JSON.stringify(config));
 }
 
@@ -61,7 +62,7 @@ describe('loadPet', () => {
 
   for (const animationName of ['idle', 'happy']) {
     it(`dá erro quando falta a animação obrigatória ${animationName}`, () => {
-      const images = { ...validConfig.images };
+      const images: Record<string, string[]> = { ...validConfig.images };
       delete images[animationName];
       writePetConfig(`without-${animationName}`, { ...validConfig, images });
 

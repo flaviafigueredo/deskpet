@@ -1,10 +1,10 @@
-const path = require('path');
-const { BrowserWindow, screen } = require('electron');
+import { BrowserWindow, screen } from 'electron';
+import { preloadScriptPath, rendererPagePath } from './projectPaths';
 
 const windowPadding = 64;
 
 // Janela transparente do tamanho do bichinho mais folga, colada no canto direito da área útil.
-function createPetWindow(pet) {
+export function createPetWindow(pet: PetConfig): BrowserWindow {
   const width = pet.size.width + windowPadding;
   const height = pet.size.height * 2;
   const { workArea } = screen.getPrimaryDisplay();
@@ -22,7 +22,7 @@ function createPetWindow(pet) {
     focusable: false,
     alwaysOnTop: true,
     webPreferences: {
-      preload: path.join(__dirname, '..', 'preload', 'preload.js'),
+      preload: preloadScriptPath,
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true
@@ -31,9 +31,7 @@ function createPetWindow(pet) {
 
   petWindow.setAlwaysOnTop(true, 'floating');
   petWindow.setIgnoreMouseEvents(true, { forward: true });
-  petWindow.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
+  petWindow.loadFile(rendererPagePath);
 
   return petWindow;
 }
-
-module.exports = { createPetWindow };

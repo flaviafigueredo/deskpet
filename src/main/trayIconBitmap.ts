@@ -5,7 +5,7 @@ const pinkPixel = [190, 150, 255, 255];
  * Desenha um círculo rosa em memória, para o ícone da bandeja não depender de um arquivo de imagem.
  * Exemplo: drawTrayIconBitmap(32) devolve um Buffer com 32 * 32 * 4 bytes.
  */
-function drawTrayIconBitmap(iconSize) {
+export function drawTrayIconBitmap(iconSize: number): Buffer {
   const pixels = Buffer.alloc(iconSize * iconSize * 4);
   const center = (iconSize - 1) / 2;
   const radius = iconSize / 2 - 2;
@@ -19,5 +19,3 @@ function drawTrayIconBitmap(iconSize) {
 
   return pixels;
 }
-
-module.exports = { drawTrayIconBitmap };
